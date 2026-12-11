@@ -1,0 +1,6 @@
+# Read by Cloudflare Pages and by `wrangler pages dev`.
+name = "centre-elchai"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-30"
+# Hono's useRequestContext (nav highlighting) relies on node:async_hooks.
+compatibility_flags = ["nodejs_compat"]

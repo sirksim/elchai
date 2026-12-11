@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "bun run --hot index.tsx",
+    "build": "bun run build.ts",
+    "preview": "bun run build && bunx wrangler pages dev",
     "pdf": "typst compile --input cachet=public/stamp-elchai-round.svg bulletin-demo.typ public/bulletin-demo.pdf"
   },
   "devDependencies": {

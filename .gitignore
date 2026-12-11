@@ -35,3 +35,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Built by Typst (`typst compile …`, `bun run pdf`)
 *.pdf
+!public/bulletin-demo.pdf
+
+# Wrangler local state (`bun run preview`)
+.wrangler

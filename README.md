@@ -30,9 +30,24 @@ typst compile bulletin-demo.typ public/bulletin-demo.pdf
 
 Un bulletin long passe sur plusieurs pages : chaque page porte le patient, le n° de dossier et « Page x / y », et la signature reste toujours avec la dernière section de résultats.
 
+## Déploiement (Cloudflare Pages)
+
+Dans Cloudflare Pages (projet relié au dépôt Git) :
+
+- **Commande de build** : `bun run build`
+- **Répertoire de sortie** : `dist` (déjà indiqué dans `wrangler.toml`, avec le drapeau `nodejs_compat` requis)
+
+Le build produit `dist/_worker.js` (l'application Hono, exécutée par Pages Functions), `dist/public/` (fichiers statiques servis directement) et `dist/_routes.json`. Pour tester ce rendu en local : `bun run preview`.
+
+Le bulletin PDF n'est pas généré sur Cloudflare (ni Typst ni la police Segoe UI) : lancez `bun run pdf` en local et commitez `public/bulletin-demo.pdf`, seul PDF suivi par Git.
+
+Les données sont en mémoire : sur Cloudflare, un dossier créé dans `/lab/nouveau` peut disparaître ou ne pas être visible depuis une autre instance. Suffisant pour une démo ; la version réelle utilise une base de données (voir `tech.typ`).
+
 ## Structure
 
-- `index.tsx` : routes et fichiers statiques (`/public/*`)
+- `app.tsx` : routes, commune aux deux environnements
+- `index.tsx` : serveur de développement Bun (fichiers statiques, rechargement à chaud)
+- `worker.ts` + `build.ts` : point d'entrée et build Cloudflare Pages
 - `data.ts` : dossier de démonstration
 - `views/` : mise en page, accueil, connexion, résultats
 - `public/` : feuille de style, logo, bulletin PDF
