@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 250 132 132" width="64" height="64" role="img" aria-label="Centre Médical El-Chaï">
+  <title>Centre Médical El-Chaï</title>
+  <defs>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8E12A6"/>
+      <stop offset="1" stop-color="#55006B"/>
+    </linearGradient>
+    <linearGradient id="purpleText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7A0A92"/>
+      <stop offset="1" stop-color="#4E0066"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="250" width="132" height="132" rx="30" fill="#ffffff"/>
+  <g id="icon">
+    <!-- green cross -->
+    <path id="cross" fill="#A4F52A" d="M146,262 L184,262 C183,275 184,284 186,290 L225,290 L223,325 L186,325 C188,350 172,368 146,370 C172,352 180,320 168,296 C162,282 152,272 146,262 Z"/>
+    <!-- head -->
+    <circle id="head" cx="140" cy="277" r="8.5" fill="#A4F52A"/>
+    <!-- purple figure -->
+    <path id="figure" fill="url(#purple)" d="M106,288 L148,288 C160,289 166,297 164,310 C162,322 150,330 149,343 C148,352 153,356 164,357 C158,363 147,365 141,358 C134,350 136,336 144,326 C147,322 149,320 146,320 L106,320 Z"/>
+  </g>
+</svg>

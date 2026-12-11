@@ -1,0 +1,729 @@
+:root {
+  --violet: #5a1885;
+  --violet-soft: #f3eef8;
+  --lime: #8ce626;
+  --text: #141118;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --bg: #f7f7f9;
+  --green: #2e7d32;
+  --amber: #b45309;
+  --red: #b91c1c;
+  --grey: #71717a;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+/* Class rules like .search { display: flex } would otherwise override the
+   hidden attribute's UA display: none. */
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(1100px, 100% - 2rem);
+  margin: 2rem auto;
+}
+a {
+  color: var(--violet);
+}
+h1,
+h2 {
+  color: var(--violet);
+  margin-top: 0;
+}
+code {
+  background: var(--violet-soft);
+  padding: 0 0.3em;
+  border-radius: 4px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.85rem;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem max(1rem, (100% - 1100px) / 2);
+  background: white;
+  border-bottom: 3px solid var(--lime);
+}
+.logo img {
+  height: 48px;
+  display: block;
+}
+nav {
+  margin-left: auto;
+}
+nav ul {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+nav a:hover {
+  background: var(--violet-soft);
+}
+nav a[aria-current="page"] {
+  background: var(--violet);
+  color: white;
+}
+header > button {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  anchor-name: --language-switcher;
+}
+
+/* Language popover */
+#language-switcher {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+#language-switcher ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#language-switcher li {
+  padding: 0.4rem 1rem;
+}
+#language-switcher li[aria-current] {
+  font-weight: 700;
+  color: var(--violet);
+}
+
+/* Browsers without anchor positioning keep the default centred popover. */
+@supports (anchor-name: --a) {
+  #language-switcher {
+    position-anchor: --language-switcher;
+    inset: auto; /* drop the UA centring (inset: 0; margin: auto) */
+    margin: 0;
+    margin-block-start: 0.4rem;
+    /* Below the button, growing leftward: the button sits at the header's right edge. */
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline;
+    min-width: anchor-size(width);
+  }
+}
+
+/* Building blocks */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+}
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--violet);
+  color: white;
+}
+.btn-primary:hover {
+  background: #4a136e;
+}
+.notice {
+  background: var(--violet-soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+/* Home */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+.hero p {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  color: var(--muted);
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.services h2 {
+  font-size: 1.1rem;
+}
+
+/* Login */
+.login {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.login form {
+  display: grid;
+  gap: 1rem;
+}
+.login h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0;
+}
+.login .muted {
+  margin: 0;
+}
+.form-control {
+  display: grid;
+  gap: 0.35rem;
+}
+.form-control label {
+  font-weight: 600;
+}
+.form-control input {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.form-control input:focus {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+.error {
+  background: #fef2f2;
+  color: var(--red);
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin: 0;
+}
+.demo {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+.help {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.help a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* 404 */
+.not-found {
+  max-width: 32rem;
+  margin: 2rem auto;
+  display: grid;
+  gap: 0.75rem;
+  text-align: center;
+}
+.not-found h1,
+.not-found p {
+  margin: 0;
+}
+.not-found-code {
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--violet);
+  opacity: 0.25;
+}
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Results */
+.results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.results-head h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+.patient {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+.patient dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.patient dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+.section h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  background: var(--violet-soft);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px 6px 0 0;
+  margin: 1.5rem 0 0;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  font-weight: 600;
+}
+.pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.pill-normal {
+  color: var(--green);
+  background: #edf7ee;
+}
+.pill-low {
+  color: var(--amber);
+  background: #fef6ec;
+}
+.pill-high,
+.pill-critical {
+  color: var(--red);
+  background: #fdeeee;
+}
+.pill-info {
+  color: var(--grey);
+  background: #f4f4f5;
+}
+
+/* Footer */
+footer {
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+footer p {
+  margin: 0.2rem 0;
+}
+
+/* Lab & admin */
+.btn-secondary {
+  background: white;
+  color: var(--violet);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: var(--violet-soft);
+}
+.btn-small {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+.lab {
+  display: grid;
+  gap: 1.25rem;
+}
+.lab-banner {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background: #fef6ec;
+  color: var(--amber);
+  border: 1px solid #fde3c3;
+}
+.lab-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lab-nav a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  background: white;
+  border: 1px solid var(--border);
+}
+.lab-nav a:hover {
+  background: var(--violet-soft);
+}
+.lab-nav a[aria-current="page"] {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: white;
+}
+.lab .card h2 {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+.search {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+.search input {
+  flex: 1;
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+}
+.form-grid legend {
+  font-weight: 700;
+  color: var(--violet);
+  margin-bottom: 0.5rem;
+}
+.form-control select {
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.lab-form .section h2 {
+  margin-top: 1.5rem;
+}
+.result-input {
+  width: 7rem;
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.result-input:focus {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+.exam-picker {
+  align-items: center;
+  margin: 1.5rem 0 0.5rem;
+}
+.exam-picker label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-remove {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-remove:hover,
+.btn-remove:focus-visible {
+  color: var(--red);
+  background: #fdeeee;
+}
+.receipt {
+  max-width: 26rem;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+.receipt img {
+  height: 56px;
+}
+.receipt h1 {
+  font-size: 1.2rem;
+  margin: 0;
+  text-transform: uppercase;
+}
+.receipt > p {
+  margin: 0;
+}
+.receipt-code {
+  width: 100%;
+  background: var(--violet-soft);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+.receipt-code span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.receipt-code strong {
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  color: var(--violet);
+}
+.receipt dl {
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.receipt dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.receipt dt {
+  color: var(--muted);
+}
+.receipt dd {
+  margin: 0;
+  font-weight: 600;
+}
+.dossier-layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  /* minmax(0, …) lets wide tables scroll in .table-wrap instead of squeezing the receipt. */
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-areas: "results receipt";
+}
+.dossier-layout .results {
+  grid-area: results;
+}
+.dossier-layout .receipt {
+  grid-area: receipt;
+  max-width: none;
+  position: sticky;
+  top: 1rem;
+}
+
+@media (max-width: 960px) {
+  /* The receipt comes first when stacked: it's what the technician needs after publishing. */
+  .dossier-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "receipt" "results";
+  }
+  .dossier-layout .receipt {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .services,
+  .patient {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Printing the lab receipt: only the receipt card goes on paper. */
+@media print {
+  header,
+  footer,
+  .lab-banner,
+  .lab-nav,
+  .results,
+  .receipt button {
+    display: none;
+  }
+  main {
+    margin: 0;
+    width: auto;
+  }
+  .receipt {
+    box-shadow: none;
+    border: 1px solid #999;
+  }
+}
+
+/* Micro-animations
+   Opt-in through the media query: users who ask the OS for reduced motion
+   keep the instant behaviour. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --fast: 150ms;
+  }
+
+  .btn,
+  nav a,
+  .lab-nav a,
+  header > button,
+  .btn-remove {
+    transition:
+      background-color var(--fast) var(--ease),
+      color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease),
+      transform var(--fast) var(--ease);
+  }
+  .btn:active,
+  header > button:active {
+    transform: translateY(1px);
+  }
+
+  .form-control input,
+  .search input,
+  .result-input {
+    transition:
+      outline-color var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease);
+  }
+
+  main > * {
+    animation: fade-up 250ms var(--ease) both;
+  }
+  main > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  main > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  /* allow-discrete lets display/overlay flip at the end of the closing
+     transition, so the popover fades out instead of vanishing. */
+  #language-switcher {
+    transition:
+      opacity var(--fast) var(--ease),
+      scale var(--fast) var(--ease),
+      display var(--fast) allow-discrete,
+      overlay var(--fast) allow-discrete;
+    opacity: 0;
+    scale: 0.97;
+  }
+  #language-switcher:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    #language-switcher:popover-open {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
+  /* Replays whenever the exam picker un-hides a row: animations restart
+     when an element leaves display: none. */
+  tr[data-exam] {
+    animation: row-in 200ms var(--ease);
+  }
+  tr[data-exam] > td {
+    animation: row-flash 900ms ease-out;
+  }
+
+  .error {
+    animation: nudge-in 200ms var(--ease);
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes row-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes row-flash {
+    from {
+      background-color: var(--violet-soft);
+    }
+  }
+  @keyframes nudge-in {
+    from {
+      opacity: 0;
+      translate: -2px 0;
+    }
+  }
+}

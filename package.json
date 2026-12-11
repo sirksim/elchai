@@ -1,0 +1,21 @@
+{
+  "name": "centre-elchai",
+  "module": "index.tsx",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --hot index.tsx",
+    "pdf": "typst compile --input cachet=public/stamp-elchai-round.svg bulletin-demo.typ public/bulletin-demo.pdf"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^26.6.12"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@hono/bun": "^1.0.1",
+    "hono": "^5.0.1"
+  }
+}
